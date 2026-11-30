@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { getPusherClient } from '@/lib/pusher-client';
 import { generateId } from '@/lib/ids';
 import { ClientRoom } from '@/lib/games/types';
@@ -193,7 +194,10 @@ export default function SmokeSignalsGamePage() {
     const channel = pusher.subscribe(`game-${gameId}`);
     pusher.connection.bind('connected', refreshGameState);
     channel.bind('state-update', refreshGameState);
-    refreshGameState();
+    // The initial state fetch in init() is anonymous, so it can't include our
+    // hand. Fetch the identified state once the channel is live: this fires on
+    // every (re)subscribe and can't miss an update sent while subscribing.
+    channel.bind('pusher:subscription_succeeded', refreshGameState);
     return () => {
       pusher.connection.unbind('connected', refreshGameState);
       channel.unbind_all();
@@ -277,7 +281,7 @@ export default function SmokeSignalsGamePage() {
       <Centered>
         <div className="text-center">
           <h1 className="mb-3 text-3xl font-bold text-white">Game not found</h1>
-          <a href="/" className="font-bold text-red-300 hover:underline">Back to Foxflame</a>
+          <Link href="/" className="font-bold text-red-300 hover:underline">Back to Foxflame</Link>
         </div>
       </Centered>
     );
