@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { getPusherClient } from '@/lib/pusher-client';
 import { generateId } from '@/lib/ids';
 import { ClientRoom } from '@/lib/games/types';
@@ -301,12 +302,12 @@ export default function TwoTracksGamePage() {
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white mb-3">Game not found</h1>
           <p className="text-stone-400 mb-6">This game doesn&apos;t exist or has expired.</p>
-          <a
+          <Link
             href="/"
             className="bg-orange-400 hover:bg-orange-300 text-stone-900 font-bold px-6 py-3 rounded-xl transition-colors"
           >
             Back to Foxflame
-          </a>
+          </Link>
         </div>
       </div>
     );
